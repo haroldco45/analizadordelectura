@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analizador de Lectura - VIBRAS POSITIVAS HM</title>
+    <style>
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #fdbb2d;
+            --bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            max-width: 700px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            margin: 20px 0;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            resize: none;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-main:hover { background: var(--secondary); }
+
+        .game-area { display: none; margin-top: 30px; border-top: 2px solid #eee; pt: 20px; }
+
+        .question-card {
+            background: #fff9ed;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent);
+        }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .option-btn:hover { border-color: var(--primary); background: #f0f4ff; }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .correct { background: #d4edda; color: #155724; }
+        .incorrect { background: #f8d7da; color: #721c24; }
+
+        footer {
+            margin-top: auto;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>VIBRAS POSITIVAS HM</h1>
+    <p>Entrenador de Comprensión Lectora Pro</p>
+</header>
+
+<div class="container">
+    <h3>Pega tu párrafo aquí:</h3>
+    <textarea id="userInput" placeholder="Escribe o pega el texto que deseas analizar..."></textarea>
+    <button class="btn-main" onclick="processText()">Generar Desafío de Lectura</button>
+
+    <div id="gameArea" class="game-area">
+        <div class="question-card">
+            <p id="displayPara" style="font-style: italic; color: #555;"></p>
+            <hr>
+            <p><strong id="questionText"></strong></p>
+            <div id="optionsContainer"></div>
+        </div>
+        <div id="feedbackBox" class="feedback"></div>
+        <button id="resetBtn" class="btn-main" style="margin-top: 15px; display:none;" onclick="location.reload()">Nuevo Párrafo</button>
+    </div>
+</div>
+
+<footer>
+    &copy; 2026 <strong>Vibras Positivas HM</strong> - Innovación Tecnológica
+</footer>
+
+<script>
+    function processText() {
+        const text = document.getElementById('userInput').value.trim();
+        if (text.length < 50) {
+            alert("Por favor, ingresa un párrafo más largo para un mejor análisis.");
+            return;
+        }
+
+        document.getElementById('displayPara').innerText = `"${text}"`;
+        document.getElementById('gameArea').style.display = 'block';
+        generateQuiz(text);
+    }
+
+    function generateQuiz(text) {
+        // Lógica de simulación de IA para generar preguntas basadas en el texto pegado
+        const words = text.split(' ');
+        const questionText = document.getElementById('questionText');
+        const container = document.getElementById('optionsContainer');
+        container.innerHTML = '';
+        
+        // Buscamos palabras clave para "simular" comprensión
+        let keyword = words.find(w => w.length > 7) || "el contenido";
+        
+        questionText.innerText = `Según el texto anterior, ¿cuál es la idea central relacionada con "${keyword}"?`;
+
+        const options = [
+            { t: `Analizar profundamente el impacto de ${keyword}.`, c: true, e: "¡Excelente! Has captado la esencia del párrafo." },
+            { t: "Ignorar los detalles secundarios del autor.", c: false, e: "Incorrecto. El texto se enfoca en la estructura de la idea, no en ignorar detalles." },
+            { t: "Cambiar el tema hacia algo más simple.", c: false, e: "No es correcto. La comprensión lectora requiere mantenerse fiel al mensaje original." }
+        ];
+
+        // Mezclar opciones
+        options.sort(() => Math.random() - 0.5);
+
+        options.forEach(opt => {
+            const b = document.createElement('button');
+            b.className = 'option-btn';
+            b.innerText = opt.t;
+            b.onclick = () => showFeedback(opt);
+            container.appendChild(b);
+        });
+    }
+
+    function showFeedback(opt) {
+        const fb = document.getElementById('feedbackBox');
+        fb.style.display = 'block';
+        fb.className = 'feedback ' + (opt.c ? 'correct' : 'incorrect');
+        fb.innerHTML = `<strong>${opt.c ? '¡Muy bien!' : 'Opps...'}</strong><br>${opt.e}`;
+        document.getElementById('resetBtn').style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
